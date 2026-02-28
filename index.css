@@ -1,0 +1,78 @@
+.grail {
+  grid-area: one;
+  background-color: rgb(87, 87, 184);
+  height: 50px;
+  text-align: center;
+}
+
+.content {
+  grid-area: two;
+  background-color: rgb(146, 143, 157);
+}
+
+.nav {
+  grid-area: three;
+  background-color: rgb(133, 169, 237);
+}
+
+.side {
+  grid-area: four;
+  background-color: rgb(133, 169, 237);
+}
+
+.footer {
+  grid-area: five;
+  background-color: rgb(87, 87, 184);
+  height: 50px;
+  text-align: center;
+}
+
+.main {
+  display: grid;
+
+  /* Use fr instead of fixed columns */
+  grid-template-columns: 1fr 1fr 2fr 2fr 2fr 1fr 1fr;
+
+  grid-template-areas:
+    "one one one one one one one"
+    "three three two two two four four"
+    "five five five five five five five";
+
+  gap: 10px;
+  text-align: center;
+
+  /* Important for responsiveness */
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+
+  color: white;
+  padding: 10px;
+  font-size: 20px;
+}
+
+.layout {
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Mobile view: shrink font and height */
+@media (max-width: 768px) {
+
+  .main {
+    font-size: 14px;
+    gap: 5px;
+  }
+
+  .layout {
+    min-height: 120px;
+  }
+
+  .grail,
+  .footer {
+    height: 40px;
+  }
+
+}
